@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dispatch test page</title>
+<meta name="claude:search" content="A practice simulator for sending jobs to technicians. Add a sample job, approve it as the owner, then answer as the technician and the customer, with a clock you can move forward. Three chat screens on blue, yellow and white. Also known as a dispatch demo or job assignment simulator. Nothing is really sent.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1720);--ink:light-dark(#10222e,#eaf3f8);--soft:light-dark(#e6eef3,#1c303d);--you:light-dark(#1379b8,#0d4f7a);--tech:light-dark(#ffd24a,#6d5200);--techink:light-dark(#2a2000,#fff3cc);--card:light-dark(#fff,#142836);--btn:light-dark(#10222e,#eaf3f8);--btnink:light-dark(#fff,#0b1720)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,.controls,footer{padding:20px max(16px,4vw);max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px}
+p{margin:0;max-width:66ch}h2{font-size:20px;margin:0;font-weight:800}
+.controls{padding-top:0;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row b{flex:0 0 100%}
+button,select{font:600 16px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #e2562b;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+section{padding:20px max(16px,4vw) 28px}#youSide{background:var(--you);color:#fff}#custSide{background:var(--soft)}#techSide{background:var(--tech);color:var(--techink)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;min-height:48px;margin-bottom:12px}
+.chat{height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{background:var(--card);color:var(--ink);border-radius:4px 14px 14px 14px;padding:10px 12px;max-width:94%;white-space:pre-line;align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;border-radius:14px 4px 14px 14px;background:var(--btn);color:var(--btnink)}
+.msg small{display:block;opacity:.75;font-size:13px}
+.msg div{display:grid;gap:6px;margin-top:10px}.msg button{width:100%}
+.msg button[data-first]{background:var(--btn);color:var(--btnink)}
+.reply{margin-top:12px}.reply button{flex:1;background:var(--btn);color:var(--btnink)}
+.empty{opacity:.85;margin:auto;text-align:center}
+#jobs{list-style:none;margin:10px 0 0;padding:0}#jobs li{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--soft)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.chat{height:380px}}
+</style></head><body>
+<header><h1>Dispatch test page</h1><p>Pretend jobs and pretend technicians. Nothing here is sent to anyone.</p></header>
+<div class="controls">
+<div class="row" id="samples"><b>Add a job</b></div>
+<div class="row"><b>Then try <span id="clock"></span></b><button id="t15">15 minutes pass</button><button id="ten">Jump to next 10 AM</button><button id="sun">Jump to Sunday 6 PM</button><button id="chg">Customer changes last job</button><button id="can">Customer cancels last job</button><button id="reset">Start over</button></div>
+</div>
+<main>
+<section id="youSide"><div class="top"><h2>You, on Telegram</h2></div><div class="chat" id="you" aria-live="polite"></div></section>
+<section id="techSide"><div class="top"><h2>Technician</h2><select id="who" aria-label="Which technician"></select></div><div class="chat" id="tech" aria-live="polite"></div><div class="row reply"><button id="r1">Reply 1, accept</button><button id="r2">Reply 2, can't</button></div></section>
+<section id="custSide"><div class="top"><h2>Customer, by text</h2></div><div class="chat" id="cust" aria-live="polite"></div><div class="row reply"><button id="cc">Reply C, confirm</button><button id="cr">Reply R, change</button></div></section>
+</main>
+<footer><h2>Jobs</h2><ul id="jobs"></ul></footer>
+<script src="engine.js"></script><script src="config.example.js"></script>
+<script>{
+const E=DispatchEngine,C=DispatchConfig,$=i=>document.getElementById(i),TZ=C.ownerTz;
+const S=[
+['Newark, Thursday',{address:'12 Sample St, Newark',zip:'07102',date:'2027-01-07',start:'12:00',end:'14:00',service:'Bathtub reglazing',price:349}],
+['Tampa, Friday',{address:'40 Sample Ave, Tampa',zip:'33602',date:'2027-01-08',start:'10:00',end:'12:00',service:'Bathtub reglazing',price:349}],
+['San Jose, Friday',{address:'8 Sample Rd, San Jose',zip:'95112',date:'2027-01-08',start:'14:00',end:'16:00',service:'Tub and tile walls',price:649}],
+['Chicago, next week',{address:'77 Sample Blvd, Chicago',zip:'60614',date:'2027-01-13',start:'12:00',end:'14:00',service:'Bathtub reglazing',price:349}],
+['No date',{address:'5 Sample Ct, Queens',zip:'11101',date:'',start:'12:00',end:'14:00',service:'Bathtub reglazing',price:349}],
+['Los Angeles',{address:'3 Sample Way, Los Angeles',zip:'90012',date:'2027-01-08',start:'12:00',end:'14:00',service:'Bathtub reglazing',price:349}]];
+let s;const fresh=()=>({st:E.emptyState(),now:E.toInstant('2027-01-05','09:00',TZ),log:[],n:0,who:C.technicians[0].id});
+const when=t=>new Date(t).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const add=m=>s.log.push({...m,at:s.now});
+function go(ev){const r=E.handle(s.st,ev,s.now,C);s.st=r.state;r.messages.forEach(m=>{add(m);if(m.to==='technician')s.who=m.techId});draw()}
+function advance(to){while(s.now<to){s.now=Math.min(to,s.now+60000);const r=E.handle(s.st,{type:'tick'},s.now,C);s.st=r.state;r.messages.forEach(m=>{add(m);if(m.to==='technician')s.who=m.techId})}draw()}
+const last=()=>Object.values(s.st.jobs).filter(j=>j.status!=='cancelled').pop();
+function bubble(m){const d=document.createElement('div');d.className='msg'+(m.me?' me':'');const t=document.createElement('small');t.textContent=when(m.at);d.append(t,m.text);
+if(m.buttons?.length){const b=document.createElement('div');m.buttons.forEach((x,i)=>{const k=document.createElement('button');k.textContent=x.label;if(!i&&x.action==='send')k.dataset.first=1;k.onclick=()=>{add({to:'owner',me:1,text:x.label});go({type:'owner_action',jobId:m.jobId,action:x.action,techId:x.techId})};b.append(k)});d.append(b)}return d}
+function fill(el,list,empty){el.replaceChildren(...list.map(bubble));if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent=empty;el.append(p)}el.scrollTop=el.scrollHeight}
+const L={waiting:'Waiting for its week',needs_info:'Needs a fix',needs_owner:'Waiting for you',offered:'Sent, waiting for answer',accepted:'Accepted',held:'On hold',cancelled:'Cancelled'};
+function draw(){$('clock').textContent='(clock: '+when(s.now)+', New York)';$('who').value=s.who;
+fill($('you'),s.log.filter(m=>m.to==='owner'),'Add a job to start.');
+fill($('tech'),s.log.filter(m=>m.to==='technician'&&m.techId===s.who),'No messages. Technicians only hear about a job after you tap their name.');
+fill($('cust'),s.log.filter(m=>m.to==='customer'),'No texts. The customer is texted at 10 AM the day before, after a technician accepts.');
+$('jobs').replaceChildren(...Object.values(s.st.jobs).map(j=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),t=C.technicians.find(x=>x.id===j.techId);a.textContent='#'+j.number+' '+j.address;b.textContent=L[j.status]+(t?': '+t.name:'')+(j.releaseAt?', you get it '+when(j.releaseAt):'');li.append(a,b);return li}))}
+S.forEach(([name,job],i)=>{const b=document.createElement('button');b.textContent=name;b.id='job'+i;b.onclick=()=>go({type:'job_confirmed',job:{id:'d'+(++s.n),phone:'201-555-0100',...job}});$('samples').append(b)});
+C.technicians.forEach(t=>$('who').add(new Option(t.name+', '+(t.channel==='sms'?'text':'WhatsApp')+', '+C.areas.find(a=>a.id===t.areas[0]).name,t.id)));
+$('who').onchange=e=>{s.who=e.target.value;draw()};
+$('t15').onclick=()=>advance(s.now+15*60000);
+const jump=(time,sunday)=>{let d=E.localDate(s.now,TZ),t;for(;;){t=E.toInstant(d,time,TZ);if(t>s.now&&(!sunday||new Date(d+'T00:00Z').getUTCDay()===0))break;d=new Date(Date.parse(d)+864e5).toISOString().slice(0,10)}advance(t)};
+$('sun').onclick=()=>jump('18:00',1);$('ten').onclick=()=>jump('10:00');
+[['cc','C'],['cr','R']].forEach(([id,text])=>$(id).onclick=()=>{const m=s.log.filter(x=>x.to==='customer'&&!x.me).pop();if(!m)return;add({to:'customer',me:1,text,jobId:m.jobId});go({type:'customer_reply',jobId:m.jobId,text})});
+$('chg').onclick=()=>{const j=last();if(!j)return;const late=j.start==='15:00';go({type:'job_confirmed',job:{id:j.id,date:j.date||'2027-01-07',start:late?'12:00':'15:00',end:late?'14:00':'17:00'}})};
+$('can').onclick=()=>{const j=last();if(j)go({type:'job_cancelled',jobId:j.id})};
+$('reset').onclick=()=>{s=fresh();draw()};
+[['r1','1'],['r2','2']].forEach(([id,n])=>$(id).onclick=()=>{const open=Object.values(s.st.jobs).filter(j=>j.status==='offered'&&j.techId===s.who),text=open.length>1?n+' '+open[0].number:n;add({to:'technician',techId:s.who,me:1,text});go({type:'tech_reply',techId:s.who,text})});
+const h=window.claude?.hot;h?.snapshot?.(()=>s);
+const start=d=>{s=d&&d.st?d:fresh();if(s.log.length)draw();else $('job0').click()};
+h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
