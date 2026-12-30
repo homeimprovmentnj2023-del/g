@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Twilio campaign texts</title>
+<meta name="claude:search" content="Ready-to-paste wording for a text message campaign registration, with a privacy policy and text message terms. Type the business details once at the top, then copy each block. Blue and yellow page with large copy buttons. Also known as an A2P 10DLC campaign worksheet or SMS consent template.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1720);--ink:light-dark(#10222e,#eaf3f8);--soft:light-dark(#e6eef3,#1c303d);--you:light-dark(#1379b8,#0d4f7a);--warn:light-dark(#ffd24a,#6d5200);--warnink:light-dark(#2a2000,#fff3cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:28px max(16px,calc((100vw - 820px)/2))}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px}h2{font-size:24px;line-height:1.2;margin:0 0 12px;font-weight:800}h3{font-size:17px;margin:0}
+p{margin:0 0 10px;max-width:68ch}ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+#details{background:var(--you);color:#fff}#stop{background:var(--warn);color:var(--warnink)}
+#details form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+label{display:grid;gap:4px;font-weight:600}
+input{font:inherit;font-weight:400;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e2562b;outline-offset:2px}
+article{padding:18px 0;border-top:1px solid var(--soft)}article>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+pre{margin:0;background:var(--soft);padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+article p{margin:0 0 10px}mark{background:var(--warn);color:var(--warnink);border-radius:4px;padding:0 4px}
+</style></head><body>
+<header><h1>Twilio campaign texts</h1><p>Type your details once. Then copy each block into Twilio or onto your website. This is a draft, not legal advice.</p></header>
+<section id="details"><h2>Your details</h2><form id="f">
+<label>Business name, exactly as registered with Twilio<input id="name" autocomplete="organization"></label>
+<label>Website address<input id="site" inputmode="url" placeholder="https://"></label>
+<label>Business phone for customers<input id="phone" inputmode="tel"></label>
+<label>Business email<input id="email" inputmode="email"></label></form></section>
+<section id="stop"><h2>Before you press submit</h2><ol>
+<li>The privacy policy and terms must be live on your website, open to anyone. Twilio requires both links.</li>
+<li>holi must really ask for permission, using the words below. It doesn't yet, as far as I know.</li>
+<li>You need a public screenshot of that question, because Twilio's reviewer can't open your Messenger.</li>
+<li>Check what holi sends to Meta when a job is booked. If it includes the customer's phone number, the privacy promise below isn't true yet.</li></ol></section>
+<section><h2>For the Twilio form</h2><div id="tw"></div></section>
+<section><h2>For holi and your technicians</h2><div id="ho"></div></section>
+<section><h2>For your website</h2><div id="web"></div></section>
+<script>{
+const $=i=>document.getElementById(i),ids=['name','site','phone','email'],lab={name:'business name',site:'website',phone:'phone',email:'email'};
+const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const T={tw:[
+['Campaign description','Pick "Low Volume Mixed" as the use case if you see it.',`{name} is a bathtub and tile reglazing company. We send appointment texts to customers who booked a service and agreed to get texts: a reminder the day before the visit, and changes to the appointment. We also send job details to technicians who work with us and agreed to get texts, so they can accept or decline a job. We do not send marketing texts.`],
+['How people agree to get texts','Twilio may call this "message flow". Add the link to your screenshot at the end.',`Customers: Customers book by chatting with {name} on Facebook Messenger. After they give a phone number for the appointment, the chat asks: "Can we text you at this number about your appointment? It's optional. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to stop. Privacy: {site}/privacy Terms: {site}/terms Reply YES to agree." Only customers who reply YES get texts. Customers can book without agreeing.
+
+Technicians: Technicians who work with {name} agree in writing to get job texts before their number is added. They are told that message frequency varies, that message and data rates may apply, and that they can reply HELP for help or STOP to stop.
+
+Privacy policy: {site}/privacy
+Terms: {site}/terms`],
+['Sample message 1','Customer reminder.',`Hi, this is {name}. We'll be there tomorrow, [day and date], between [start time] and [end time] to get the job done. [address] Reply C to confirm, or R if you need to change it. Reply STOP to stop texts.`],
+['Sample message 2','Customer reply.',`{name}: Thank you, you're confirmed for [day and date]. Reply STOP to stop texts.`],
+['Sample message 3','Technician job offer.',`{name}: New job #[number]. [day and date], [start time] to [end time]. [address]. [service], $[price]. Reply 1 to accept, 2 if you can't. Reply STOP to stop texts.`],
+['First text after someone agrees','Twilio may call this the opt-in confirmation.',`{name}: You're set to get appointment texts. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to stop.`],
+['Reply to HELP','',`{name}: For help, call {phone} or email {email}. Message and data rates may apply. Reply STOP to stop texts.`],
+['Reply to STOP','',`{name}: You won't get any more texts from us. Reply START to get them again.`]],
+ho:[
+['What holi should ask','Ask this right after the customer gives a phone number. Only YES counts.',`Can we text you at this number about your appointment? It's optional. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to stop. Privacy: {site}/privacy Terms: {site}/terms
+Reply YES to agree.`],
+['What to send each technician','Keep their written YES.',`{name} would like to send you job offers and updates by text or WhatsApp. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any time. Do you agree? Reply YES.`]],
+web:[
+['Privacy policy','Put this at {site}/privacy.',`Privacy Policy
+{name}
+Last updated: ${today}
+
+What we collect
+When you contact us or book a service, we collect what you give us: your name, phone number, address, messages, photos of your bathtub or tile, and appointment details.
+
+How we use it
+We use it to answer you, give prices, schedule and complete your job, send appointment texts if you agreed to them, and keep business records.
+
+Who we share it with
+We share what is needed to do the job with the technician assigned to you. We also use service providers that help us run our messaging, chat assistant, scheduling and records. They may use your information only to provide those services to us. We may share information if the law requires it.
+
+We may tell advertising platforms, such as Meta, that a booking happened, so we can measure our ads. This does not include your mobile number or your text message consent.
+
+Text messages
+No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text message consent is not shared with anyone, except the providers that deliver our texts.
+Message frequency varies. Message and data rates may apply. Reply STOP to stop texts or HELP for help.
+
+Your choices
+You can ask us to show, correct or delete your information. Contact us below.
+
+Contact
+{name}
+Phone: {phone}
+Email: {email}`],
+['Text message terms','Put this at {site}/terms.',`Text Message Terms
+{name}
+
+Program: {name} appointment and job texts.
+What you get: If you agree, we text customers appointment reminders and changes. We text technicians job offers and updates.
+Frequency: Message frequency varies with your appointments or jobs.
+Cost: Message and data rates may apply.
+Stop: Reply STOP at any time. We will send one last text to confirm.
+Help: Reply HELP, call {phone} or email {email}.
+Agreeing to texts is optional. You don't have to agree to book a service.
+Phone companies are not responsible for delayed or undelivered messages.
+Privacy: {site}/privacy`]]};
+const val=i=>i==='site'?$('site').value.trim().replace(/\/+$/,''):$(i).value.trim();
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>val(k)||m);
+const items=[];
+for(const k in T)T[k].forEach(([h,note,text],n)=>{const a=document.createElement('article'),d=document.createElement('div'),t=document.createElement('h3'),b=document.createElement('button'),p=document.createElement('p'),pre=document.createElement('pre');
+t.textContent=h;b.textContent='Copy';b.id='copy-'+k+n;d.append(t,b);a.append(d);if(note)a.append(p);a.append(pre);$(k).append(a);
+b.onclick=async()=>{const miss=[...new Set([...text.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))].filter(x=>!val(x));
+if(miss.length){b.textContent='Fill in '+miss.map(x=>lab[x]).join(', ');$(miss[0]).focus();}
+else try{await navigator.clipboard.writeText(fill(text));b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, now copy'}
+setTimeout(()=>b.textContent='Copy',2500)};items.push({p,note,pre,text})});
+function draw(){items.forEach(({p,note,pre,text})=>{p.textContent=note.replace('{site}',val('site')||'your website');pre.replaceChildren(...text.split(/(\{\w+\})/).map(x=>{const m=/^\{(\w+)\}$/.exec(x);if(!m)return x;if(val(m[1]))return val(m[1]);const e=document.createElement('mark');e.textContent=lab[m[1]];return e}))})}
+$('f').addEventListener('input',()=>{draw();try{localStorage.setItem('twilio-details',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch{}});
+$('f').addEventListener('submit',e=>e.preventDefault());
+try{const s=JSON.parse(localStorage.getItem('twilio-details')||'{}');ids.forEach(i=>{if(s[i])$(i).value=s[i]})}catch{}
+draw();
+const h=window.claude?.hot;h?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));h?.ready?.(d=>{if(d)ids.forEach(i=>{if(d[i])$(i).value=d[i]});draw()});
+}</script></body></html>
